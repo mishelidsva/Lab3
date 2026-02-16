@@ -1,0 +1,11 @@
+﻿@{
+    ViewBag.Title = "Workshops";
+}
+
+<h1>Workshop RSVP</h1>
+<p>Use this feature to register for a workshop and view all registrations.</p>
+
+<p>
+    @Html.ActionLink("RSVP Now", "RsvpForm", "Workshops", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("View Registrations", "Registrations", "Workshops", null, new { @class = "btn btn-secondary" })
+</p>

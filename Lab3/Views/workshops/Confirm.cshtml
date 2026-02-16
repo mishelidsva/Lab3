@@ -1,0 +1,20 @@
+﻿@model Lab3.Models.Rsvp
+
+@{
+    ViewBag.Title = "Confirmation";
+}
+
+<h1>Confirmation</h1>
+
+<p>@ViewBag.Message</p>
+
+<ul>
+    <li>Name: @Model.FullName</li>
+    <li>Workshop: @Model.WorkshopTitle</li>
+    <li>Accommodation: @(Model.NeedsAccommodation ? "Yes" : "No")</li>
+</ul>
+
+<p>
+    @Html.ActionLink("View All Registrations", "Registrations", "Workshops", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Register Another", "RsvpForm", "Workshops", null, new { @class = "btn btn-secondary" })
+</p>
