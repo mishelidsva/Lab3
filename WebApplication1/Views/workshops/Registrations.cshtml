@@ -1,0 +1,38 @@
+﻿@model List<Lab4.Models.Rsvp>
+
+@{
+    ViewBag.Title = "Registrations";
+}
+
+<h1>All Registrations</h1>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No registrations yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Workshop</th>
+                <th>Needs Accommodation</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.FullName</td>
+                    <td>@r.WorkshopTitle</td>
+                    <td>@(r.NeedsAccommodation ? "Yes" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p>
+    @Html.ActionLink("Back", "Index", "Workshops", null, new { @class = "btn btn-link" })
+</p>

@@ -1,0 +1,34 @@
+﻿@model Lab4.Models.Rsvp
+
+@{
+    ViewBag.Title = "RSVP Form";
+}
+
+<h1>RSVP Form</h1>
+
+@using (Html.BeginForm("Confirm", "Workshops", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FullName)
+        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.WorkshopTitle, "Workshop")
+        @Html.DropDownListFor(m => m.WorkshopTitle,
+            new SelectList(new[] { "Routing Basics", "EF Core Intro", "Razor Essentials" }),
+            "Select a workshop",
+            new { @class = "form-control" })
+    </div>
+
+    <div class="checkbox">
+        <label>
+            @Html.CheckBoxFor(m => m.NeedsAccommodation) Needs Accommodation
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit</button>
+    @Html.ActionLink("Back", "Index", "Workshops", null, new { @class = "btn btn-link" })
+}
